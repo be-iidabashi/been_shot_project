@@ -11,7 +11,7 @@ class PostListView(generics.ListCreateAPIView):
     queryset = Post.objects.filter(is_deleted=False).order_by("-created_at")
 
 class PostDetailView(generics.RetrieveUpdateDestroyAPIView):
-    permission_classes = [IsOwnerOrReadOnly]
+    permission_classes = [IsAuthenticated, IsOwnerOrReadOnly]
     serializer_class = PostSerializer
     queryset = Post.objects.filter(is_deleted=False)
 
