@@ -29,7 +29,7 @@ class PostListView(PostQuerySetMixin, generics.ListCreateAPIView):
 
 
 class PostDetailView(PostQuerySetMixin, generics.RetrieveUpdateDestroyAPIView):
-    permission_classes = [IsOwnerOrReadOnly]
+    permission_classes = [IsAuthenticated,IsOwnerOrReadOnly]
     serializer_class = PostSerializer
 
     def perform_destroy(self, instance):
