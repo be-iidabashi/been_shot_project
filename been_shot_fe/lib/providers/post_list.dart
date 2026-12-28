@@ -17,4 +17,33 @@ class PostList extends _$PostList {
       rethrow;
     }
   }
+
+  Future<void> toggleLike(Post post) async {
+    final originalState = state;
+    final postList = state.valueOrNull;
+    if (postList == null) return;
+
+    state = AsyncValue.data(
+      postList.map((p) {
+        if (p.id == post.id) {
+          return p.copyWith(
+            isLiked: !p.isLiked,
+            receivedLikeCounts:
+                p.isLiked ? p.receivedLikeCounts - 1 : p.receivedLikeCounts + 1,
+          );
+        }
+        return p;
+      }).toList(),
+    );
+
+    try {
+      if (post.isLiked) {
+        await postServices.unlikePost(post.id);
+      } else {
+        await postServices.likePost(post.id);
+      }
+    } catch (e) {
+      state = originalState;
+    }
+  }
 }

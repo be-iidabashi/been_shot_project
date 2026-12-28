@@ -8,6 +8,8 @@ from .models import Post
 class PostSerializer(serializers.ModelSerializer):
     user = UserSerializer(read_only=True)
     created_by_me = serializers.BooleanField(read_only=True)
+    is_liked = serializers.BooleanField(read_only=True)
+    received_like_counts = serializers.IntegerField(read_only=True)
 
     class Meta:
         model = Post
@@ -18,6 +20,8 @@ class PostSerializer(serializers.ModelSerializer):
             "photo",
             "created_at",
             "created_by_me",
+            "is_liked",
+            "received_like_counts",
         ]
         read_only_fields = (
             "id",

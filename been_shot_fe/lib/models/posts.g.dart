@@ -27,6 +27,8 @@ _$PostImpl _$$PostImplFromJson(Map<String, dynamic> json) => _$PostImpl(
   photo: json['photo'] as String?,
   createdAt: json['created_at'] as String,
   createdByMe: json['created_by_me'] as bool,
+  isLiked: json['is_liked'] as bool,
+  receivedLikeCounts: (json['received_like_counts'] as num).toInt(),
 );
 
 Map<String, dynamic> _$$PostImplToJson(_$PostImpl instance) =>
@@ -37,4 +39,6 @@ Map<String, dynamic> _$$PostImplToJson(_$PostImpl instance) =>
       'photo': instance.photo,
       'created_at': instance.createdAt,
       'created_by_me': instance.createdByMe,
+      'is_liked': instance.isLiked,
+      'received_like_counts': instance.receivedLikeCounts,
     };

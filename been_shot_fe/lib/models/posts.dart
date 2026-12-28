@@ -27,6 +27,8 @@ abstract class Post with _$Post {
     String? photo,
     required String createdAt,
     required bool createdByMe,
+    required bool isLiked,
+    required int receivedLikeCounts, 
   }) = _Post;
 
   factory Post.fromJson(Map<String, Object?> json) => _$PostFromJson(json);

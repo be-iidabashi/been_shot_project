@@ -6,7 +6,7 @@ part of 'post_list.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$postListHash() => r'412c6f7487a94405aee1e43c634c05a3360adc9d';
+String _$postListHash() => r'4855c393447b54fda775bcebab95abe73db1cdd3';
 
 /// See also [PostList].
 @ProviderFor(PostList)

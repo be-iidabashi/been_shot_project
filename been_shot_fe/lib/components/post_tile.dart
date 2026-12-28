@@ -203,13 +203,20 @@ class _PostTileState extends ConsumerState<PostTile> {
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
                 GestureDetector(
-                  onTap: () {},
-                  child: const Icon(Icons.favorite),
+                  onTap: () {
+                    ref.read(postListProvider.notifier).toggleLike(widget.post);
+                  },
+                  child: Icon(
+                    widget.post.isLiked
+                        ? Icons.favorite
+                        : Icons.favorite_border,
+                    color: widget.post.isLiked ? Colors.red : Colors.black,
+                  ),
                 ),
                 const SizedBox(
                   width: 2,
                 ),
-                const Text('0'),
+                Text(widget.post.receivedLikeCounts.toString()),
               ],
             ),
           ),

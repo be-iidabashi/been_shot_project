@@ -1,4 +1,4 @@
-from django.db.models import BooleanField, Case, Value, When
+from django.db.models import BooleanField, Case, Value, When, Exists, OuterRef, Count
 from django.shortcuts import get_object_or_404
 from rest_framework import generics, status
 from rest_framework.permissions import IsAuthenticated
@@ -20,6 +20,10 @@ class PostQuerySetMixin:
                     default=Value(False),
                     output_field=BooleanField(),
                 ),
+                is_liked=Exists(
+                    Like.objects.filter(post=OuterRef("pk"), user=self.request.user)
+                ),
+                received_like_counts=Count("received_likes"),
             )
         )
 

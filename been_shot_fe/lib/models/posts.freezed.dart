@@ -227,6 +227,8 @@ mixin _$Post {
   String? get photo => throw _privateConstructorUsedError;
   String get createdAt => throw _privateConstructorUsedError;
   bool get createdByMe => throw _privateConstructorUsedError;
+  bool get isLiked => throw _privateConstructorUsedError;
+  int get receivedLikeCounts => throw _privateConstructorUsedError;
 
   /// Serializes this Post to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -249,6 +251,8 @@ abstract class $PostCopyWith<$Res> {
     String? photo,
     String createdAt,
     bool createdByMe,
+    bool isLiked,
+    int receivedLikeCounts,
   });
 
   $PostUserCopyWith<$Res> get user;
@@ -275,6 +279,8 @@ class _$PostCopyWithImpl<$Res, $Val extends Post>
     Object? photo = freezed,
     Object? createdAt = null,
     Object? createdByMe = null,
+    Object? isLiked = null,
+    Object? receivedLikeCounts = null,
   }) {
     return _then(
       _value.copyWith(
@@ -302,6 +308,14 @@ class _$PostCopyWithImpl<$Res, $Val extends Post>
                 ? _value.createdByMe
                 : createdByMe // ignore: cast_nullable_to_non_nullable
                       as bool,
+            isLiked: null == isLiked
+                ? _value.isLiked
+                : isLiked // ignore: cast_nullable_to_non_nullable
+                      as bool,
+            receivedLikeCounts: null == receivedLikeCounts
+                ? _value.receivedLikeCounts
+                : receivedLikeCounts // ignore: cast_nullable_to_non_nullable
+                      as int,
           )
           as $Val,
     );
@@ -333,6 +347,8 @@ abstract class _$$PostImplCopyWith<$Res> implements $PostCopyWith<$Res> {
     String? photo,
     String createdAt,
     bool createdByMe,
+    bool isLiked,
+    int receivedLikeCounts,
   });
 
   @override
@@ -357,6 +373,8 @@ class __$$PostImplCopyWithImpl<$Res>
     Object? photo = freezed,
     Object? createdAt = null,
     Object? createdByMe = null,
+    Object? isLiked = null,
+    Object? receivedLikeCounts = null,
   }) {
     return _then(
       _$PostImpl(
@@ -384,6 +402,14 @@ class __$$PostImplCopyWithImpl<$Res>
             ? _value.createdByMe
             : createdByMe // ignore: cast_nullable_to_non_nullable
                   as bool,
+        isLiked: null == isLiked
+            ? _value.isLiked
+            : isLiked // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        receivedLikeCounts: null == receivedLikeCounts
+            ? _value.receivedLikeCounts
+            : receivedLikeCounts // ignore: cast_nullable_to_non_nullable
+                  as int,
       ),
     );
   }
@@ -399,6 +425,8 @@ class _$PostImpl extends _Post with DiagnosticableTreeMixin {
     this.photo,
     required this.createdAt,
     required this.createdByMe,
+    required this.isLiked,
+    required this.receivedLikeCounts,
   }) : super._();
 
   factory _$PostImpl.fromJson(Map<String, dynamic> json) =>
@@ -416,10 +444,14 @@ class _$PostImpl extends _Post with DiagnosticableTreeMixin {
   final String createdAt;
   @override
   final bool createdByMe;
+  @override
+  final bool isLiked;
+  @override
+  final int receivedLikeCounts;
 
   @override
   String toString({DiagnosticLevel minLevel = DiagnosticLevel.info}) {
-    return 'Post(id: $id, user: $user, content: $content, photo: $photo, createdAt: $createdAt, createdByMe: $createdByMe)';
+    return 'Post(id: $id, user: $user, content: $content, photo: $photo, createdAt: $createdAt, createdByMe: $createdByMe, isLiked: $isLiked, receivedLikeCounts: $receivedLikeCounts)';
   }
 
   @override
@@ -432,7 +464,9 @@ class _$PostImpl extends _Post with DiagnosticableTreeMixin {
       ..add(DiagnosticsProperty('content', content))
       ..add(DiagnosticsProperty('photo', photo))
       ..add(DiagnosticsProperty('createdAt', createdAt))
-      ..add(DiagnosticsProperty('createdByMe', createdByMe));
+      ..add(DiagnosticsProperty('createdByMe', createdByMe))
+      ..add(DiagnosticsProperty('isLiked', isLiked))
+      ..add(DiagnosticsProperty('receivedLikeCounts', receivedLikeCounts));
   }
 
   @override
@@ -447,7 +481,10 @@ class _$PostImpl extends _Post with DiagnosticableTreeMixin {
             (identical(other.createdAt, createdAt) ||
                 other.createdAt == createdAt) &&
             (identical(other.createdByMe, createdByMe) ||
-                other.createdByMe == createdByMe));
+                other.createdByMe == createdByMe) &&
+            (identical(other.isLiked, isLiked) || other.isLiked == isLiked) &&
+            (identical(other.receivedLikeCounts, receivedLikeCounts) ||
+                other.receivedLikeCounts == receivedLikeCounts));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -460,6 +497,8 @@ class _$PostImpl extends _Post with DiagnosticableTreeMixin {
     photo,
     createdAt,
     createdByMe,
+    isLiked,
+    receivedLikeCounts,
   );
 
   /// Create a copy of Post
@@ -484,6 +523,8 @@ abstract class _Post extends Post {
     final String? photo,
     required final String createdAt,
     required final bool createdByMe,
+    required final bool isLiked,
+    required final int receivedLikeCounts,
   }) = _$PostImpl;
   const _Post._() : super._();
 
@@ -501,6 +542,10 @@ abstract class _Post extends Post {
   String get createdAt;
   @override
   bool get createdByMe;
+  @override
+  bool get isLiked;
+  @override
+  int get receivedLikeCounts;
 
   /// Create a copy of Post
   /// with the given fields replaced by the non-null parameter values.

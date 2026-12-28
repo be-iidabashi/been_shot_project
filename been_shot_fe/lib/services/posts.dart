@@ -59,4 +59,19 @@ class PostsService {
     }
   }
 
+  Future<void> likePost(int postId) async {
+    final url = '$baseUrl/posts/$postId/likes/';
+    final response = await dioClient.post(url);
+    if (response.statusCode != 201) {
+      throw Exception('いいねに失敗しました');
+    }
+  }
+
+  Future<void> unlikePost(int postId) async {
+    final url = '$baseUrl/posts/$postId/likes/';
+    final response = await dioClient.delete(url);
+    if (response.statusCode != 200) {
+      throw Exception('いいねの取り消しに失敗しました');
+    }
+  }
 }
