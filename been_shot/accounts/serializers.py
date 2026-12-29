@@ -39,3 +39,26 @@ class UserSerializer(serializers.ModelSerializer):
             "username",
             "icon",
         ]
+
+class AccountSerializer(serializers.ModelSerializer):
+    created_post_counts = serializers.SerializerMethodField(read_only=True)
+    sent_like_counts = serializers.SerializerMethodField(read_only=True)
+
+    class Meta:
+        model = User
+
+        fields = [
+            "id",
+            "username",
+            "email",
+            "icon",
+            "status_message",
+            "created_post_counts",
+            "sent_like_counts",
+        ]
+
+    def get_created_post_counts(self, obj):
+        return obj.created_posts.filter(is_deleted=False).count()
+
+    def get_sent_like_counts(self, obj):
+        return obj.sent_likes.filter(post__is_deleted=False).count()

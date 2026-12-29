@@ -39,6 +39,16 @@ class PostListView(PostQuerySetMixin, generics.ListCreateAPIView):
         elif feed_type == "likes":
             queryset = queryset.filter(received_likes__user=self.request.user)
             queryset = queryset.order_by("-received_likes__created_at")
+        elif feed_type == "myposts":
+            queryset = queryset.filter(user=self.request.user)
+            queryset = queryset.order_by("-created_at")
+        elif feed_type == "likes-popular":
+            queryset = (
+                queryset.filter(user=self.request.user)
+                .annotate(like_count=Count("received_likes"))
+                .filter(like_count__gt=1)
+                .order_by("-like_count", "-created_at")
+            )
         return queryset
 
 
