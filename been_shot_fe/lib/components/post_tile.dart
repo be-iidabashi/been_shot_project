@@ -10,8 +10,9 @@ import 'action_sheet.dart';
 import '../routes.dart'; 
 
 class PostTile extends ConsumerStatefulWidget {
-  const PostTile({super.key, required this.post});
+  const PostTile({super.key, required this.post, required this.feedType,});
   final Post post;
+  final String feedType;
 
   @override
   ConsumerState<PostTile> createState() => _PostTileState();
@@ -31,7 +32,7 @@ class _PostTileState extends ConsumerState<PostTile> {
                 try {
                   await PostsService().deletePost(widget.post.id);
                   if (!context.mounted) return;
-                  ref.invalidate(postListProvider);
+                  ref.invalidate(postListProvider(widget.feedType));
                   Navigator.of(context).pop();
                   ScaffoldMessenger.of(context).showSnackBar(
                     const SnackBar(
@@ -204,7 +205,9 @@ class _PostTileState extends ConsumerState<PostTile> {
               children: [
                 GestureDetector(
                   onTap: () {
-                    ref.read(postListProvider.notifier).toggleLike(widget.post);
+                    ref
+                        .read(postListProvider(widget.feedType).notifier)
+                        .toggleLike(widget.post);
                   },
                   child: Icon(
                     widget.post.isLiked

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import 'screens/home.dart';
+import 'screens/like_post.dart';
 import 'screens/loading.dart';
 import 'screens/login.dart';
 import 'screens/post_form.dart';
@@ -13,6 +14,7 @@ abstract class Routes {
   static const home = '/home';
   static const loading = '/loading';
   static const postCreate = '/post/create';
+  static const likePost = '/post/like';
 }
 
 final routes = <GoRoute>[
@@ -26,7 +28,9 @@ final routes = <GoRoute>[
   ),
   GoRoute(
     path: Routes.home,
-    builder: (ctx, state) => const HomePage(),
+    pageBuilder: (context, state) {
+      return const NoTransitionPage(child: HomePage());
+    },
   ),
   GoRoute(
     path: Routes.loading,
@@ -47,5 +51,11 @@ final routes = <GoRoute>[
         postId: int.parse(state.pathParameters['postId']!),
       ),
     ),
+  ),
+  GoRoute(
+    path: Routes.likePost,
+    pageBuilder: (context, state) {
+      return const NoTransitionPage(child: LikePostPage());
+    },
   ),
 ];

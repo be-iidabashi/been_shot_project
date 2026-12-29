@@ -9,8 +9,8 @@ class PostsService {
       String.fromEnvironment('DOMAIN', defaultValue: 'localhost:8000');
   static String baseUrl = '$_protocol://$_domain/api';
   final dioClient = DioClient().authDio;
-  Future<List<Post>> fetchPosts() async {
-    final url = '$baseUrl/posts/';
+  Future<List<Post>> fetchPosts({required String feedType}) async {
+    final url = '$baseUrl/posts/?feed=$feedType';
     final response = await dioClient.get(url);
     final jsonList = response.data as List<dynamic>;
     return jsonList
@@ -74,4 +74,10 @@ class PostsService {
       throw Exception('いいねの取り消しに失敗しました');
     }
   }
+}
+
+class PostsFeedType {
+  PostsFeedType._();
+  static String timeline = 'timeline';
+  static String likes = 'likes';
 }

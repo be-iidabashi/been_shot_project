@@ -7,11 +7,15 @@ part 'post_list.g.dart';
 
 @riverpod
 class PostList extends _$PostList {
+  String? _feedType;
   final postServices = PostsService();
   @override
-  Future<List<Post>> build() async {
+  Future<List<Post>> build(String feedType) async {
+    _feedType = feedType;
     try {
-      final response = await postServices.fetchPosts();
+      final response = await postServices.fetchPosts(
+        feedType: _feedType ?? PostsFeedType.timeline,
+      );
       return response;
     } catch (e) {
       rethrow;

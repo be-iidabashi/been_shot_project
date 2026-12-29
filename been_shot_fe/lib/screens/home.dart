@@ -5,13 +5,14 @@ import '../components/bottom_bar.dart';
 import '../components/floating_action_button.dart';
 import '../components/post_tile.dart';
 import '../providers/post_list.dart';
+import '../services/posts.dart';
 
 class HomePage extends ConsumerWidget {
   const HomePage({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final asyncPosts = ref.watch(postListProvider);
+    final asyncPosts = ref.watch(postListProvider(PostsFeedType.timeline));
 
     return Scaffold(
       appBar: AppBar(
@@ -45,13 +46,13 @@ class HomePage extends ConsumerWidget {
               itemCount: posts.length,
               itemBuilder: (context, index) {
                 final post = posts[index];
-                return PostTile(post: post);
+                return PostTile(post: post,feedType: PostsFeedType.timeline,);
               },
             );
           },
         ),
       ),
-      bottomNavigationBar: const CustomBottomBar(), // 追加
+      bottomNavigationBar: const CustomBottomBar(currentIndex: BottomBarIndex.home,),
       floatingActionButton: const CustomFloatingActionButton(),      
     );
   }
